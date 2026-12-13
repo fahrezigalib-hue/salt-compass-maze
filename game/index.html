@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salt &amp; Compass — The Drowned Atlas</title>
+<meta name="description" content="Chart five flooded atlas mazes: gather the compass shards, ink the map as you go, dodge the ink wraiths, and sail out through the golden rose.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="shell">
+  <section id="stage">
+    <canvas id="board" width="880" height="640" aria-label="Maze board"></canvas>
+
+    <div id="overlay">
+      <div id="card">
+        <p id="card-kicker">THE DROWNED ATLAS · CHART I</p>
+        <h1 id="card-title">Salt &amp; Compass</h1>
+        <p id="card-body"></p>
+        <ul id="card-rules">
+          <li><b>Move</b> — WASD / arrow keys, swipe, or click a corridor and sail there.</li>
+          <li><b>Goal</b> — gather every <span class="gold">◆ compass shard</span>, then reach the golden rose exit.</li>
+          <li><b>Chart</b> — corridors you walk ink themselves onto the atlas map, right.</li>
+          <li><b>Tools</b> — <kbd>Space</kbd> drops an ink mark · <kbd>Shift</kbd> pings the compass (costs ink).</li>
+          <li><b>Beware</b> — ink wraiths hunt the deep charts. Face-to-face you slip past; caught from behind costs 5 seconds and your place.</li>
+        </ul>
+        <div id="card-stats"></div>
+        <div id="card-buttons">
+          <button id="btn-primary" type="button">Set sail</button>
+          <button id="btn-secondary" type="button" hidden>Replay chart</button>
+        </div>
+        <p id="card-foot">Five charts · timed &amp; counted · best run kept on this device</p>
+      </div>
+    </div>
+  </section>
+
+  <aside id="side">
+    <header>
+      <h2>Salt <span>&amp;</span> Compass</h2>
+      <p id="chart-name">Chart I — Shallows of Ink</p>
+    </header>
+
+    <div id="hud">
+      <div class="stat"><label>Time</label><strong id="hud-time">0:00.0</strong></div>
+      <div class="stat"><label>Steps</label><strong id="hud-steps">0</strong></div>
+      <div class="stat"><label>Shards</label><strong id="hud-shards">◆ 0/3</strong></div>
+      <div class="stat"><label>Ink</label><strong id="hud-ink">●●●●●</strong></div>
+      <div class="stat"><label>Charted</label><strong id="hud-charted">0%</strong></div>
+      <div class="stat"><label>Par</label><strong id="hud-par">1:30</strong></div>
+    </div>
+
+    <figure id="atlas-box">
+      <figcaption>ATLAS — fills as you chart</figcaption>
+      <canvas id="atlas" width="300" height="220" aria-label="Atlas map that fills as you explore"></canvas>
+      <div id="legend">
+        <span><i class="dot you"></i>you</span>
+        <span><i class="dot shard"></i>shard</span>
+        <span><i class="dot exit"></i>exit rose</span>
+        <span><i class="dot wraith"></i>wraith</span>
+      </div>
+    </figure>
+
+    <p id="message" role="status">Gather the shards. The rose opens last.</p>
+
+    <div id="controls">
+      <button id="btn-pause" type="button">Pause</button>
+      <button id="btn-restart" type="button">Restart</button>
+      <button id="btn-mark" type="button">Ink mark</button>
+      <button id="btn-ping" type="button">Ping</button>
+      <button id="btn-sound" type="button">Sound on</button>
+    </div>
+    <p id="keys">WASD / arrows move · click sails · Space mark · Shift ping · P pause · R restart</p>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
